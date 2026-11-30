@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Wheel Tech Group — ATS-safe resume templates for tech careers, plus remote IT project help for home labs and small setups." />
+    <link rel="icon" href="data:," />
+    <title>Wheel Tech Group — ATS-Safe Resume Templates &amp; Remote IT Project Help</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy-900: #0F2040;
+        --navy-700: #1F3864;
+        --cyan: #00C2E0;
+        --cyan-dark: #0090A8;
+        --bg: #F4F7FB;
+        --surface: #FFFFFF;
+        --surface-2: #EAF0F8;
+        --ink: #14263F;
+        --ink-soft: #43536B;
+        --line: #D7E0EC;
+        --on-navy: #FFFFFF;
+        --on-navy-soft: #B9C9E2;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0A1730;
+          --surface: #12264A;
+          --surface-2: #0F2040;
+          --ink: #EDF3FB;
+          --ink-soft: #A9BCD8;
+          --line: #27436E;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 17px;
+      }
+      h1, h2, h3, .wordmark, .btn, .price {
+        font-family: "Sora", "IBM Plex Sans", system-ui, sans-serif;
+      }
+      a { color: var(--cyan-dark); }
+      @media (prefers-color-scheme: dark) {
+        a { color: var(--cyan); }
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      section { scroll-margin-top: 84px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 10;
+        background: var(--navy-900);
+        border-bottom: 1px solid rgba(0, 194, 224, 0.35);
+      }
+      .topbar .wrap {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; min-height: 60px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+      .brand svg { flex: none; }
+      .wordmark {
+        font-weight: 800; letter-spacing: 0.06em; font-size: 15px;
+        color: var(--on-navy); white-space: nowrap;
+      }
+      .wordmark .tech { color: var(--cyan); }
+      .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+      .nav a {
+        color: var(--on-navy-soft); text-decoration: none; font-weight: 500;
+        font-size: 15px; padding: 10px 12px; border-radius: 8px;
+        min-height: 44px; display: inline-flex; align-items: center;
+      }
+      .nav a:hover, .nav a:focus-visible { color: #fff; background: rgba(255,255,255,0.08); }
+      @media (max-width: 640px) {
+        .topbar .wrap { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; row-gap: 2px; }
+        .nav { width: 100%; justify-content: space-between; }
+        .nav a { padding: 8px 6px; font-size: 14px; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(circle at 1px 1px, rgba(0,194,224,0.16) 1px, transparent 1.6px) 0 0 / 26px 26px,
+          linear-gradient(160deg, var(--navy-900) 55%, var(--navy-700) 130%);
+        color: var(--on-navy);
+        padding: 72px 0 80px;
+        text-align: center;
+      }
+      .hero .logo-mark { margin: 0 auto 22px; display: block; }
+      .hero .wordmark-big {
+        font-family: "Sora", sans-serif; font-weight: 800;
+        font-size: clamp(26px, 5vw, 40px); letter-spacing: 0.08em; margin: 0 0 6px;
+      }
+      .hero .wordmark-big .tech { color: var(--cyan); }
+      .hero h1 {
+        font-size: clamp(24px, 4.2vw, 36px); font-weight: 700;
+        line-height: 1.25; margin: 18px auto 14px; max-width: 640px;
+      }
+      .hero p.lede {
+        color: var(--on-navy-soft); max-width: 620px; margin: 0 auto 32px; font-size: 18px;
+      }
+      .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; padding: 12px 26px; border-radius: 10px;
+        font-weight: 700; font-size: 16px; text-decoration: none;
+        border: 2px solid transparent;
+      }
+      .btn-primary { background: var(--cyan); color: #06283D; }
+      .btn-primary:hover, .btn-primary:focus-visible { background: #33D2EC; }
+      .btn-ghost { border-color: rgba(255,255,255,0.45); color: #fff; background: transparent; }
+      .btn-ghost:hover, .btn-ghost:focus-visible { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+      /* ---------- Sections ---------- */
+      .section { padding: 64px 0; }
+      .section-alt { background: var(--surface-2); }
+      .section h2 {
+        font-size: clamp(24px, 3.6vw, 32px); font-weight: 700; margin: 0 0 10px;
+        color: var(--ink);
+      }
+      .section .intro { color: var(--ink-soft); max-width: 680px; margin: 0 0 34px; }
+      .about p { max-width: 720px; color: var(--ink-soft); margin: 0 0 16px; }
+      .about p strong { color: var(--ink); }
+
+      /* ---------- Product cards ---------- */
+      .grid {
+        display: grid; gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px 24px;
+        display: flex; flex-direction: column; gap: 10px;
+        position: relative;
+      }
+      .card h3 { font-size: 19px; font-weight: 700; margin: 0; line-height: 1.35; }
+      .card .who { color: var(--ink-soft); font-size: 15px; margin: 0; }
+      .price { font-size: 30px; font-weight: 800; color: var(--ink); margin: 2px 0 0; }
+      .price .per { font-size: 13px; font-weight: 600; color: var(--ink-soft); font-family: "IBM Plex Sans", sans-serif; }
+      .card ul { margin: 4px 0 6px; padding: 0; list-style: none; }
+      .card ul li {
+        padding: 5px 0 5px 24px; position: relative; font-size: 15px; color: var(--ink-soft);
+      }
+      .card ul li::before {
+        content: ""; position: absolute; left: 2px; top: 12px;
+        width: 9px; height: 5px;
+        border-left: 2.5px solid var(--cyan-dark); border-bottom: 2.5px solid var(--cyan-dark);
+        transform: rotate(-45deg);
+      }
+      @media (prefers-color-scheme: dark) {
+        .card ul li::before { border-color: var(--cyan); }
+      }
+      .card .btn { margin-top: auto; min-height: 48px; font-size: 15px; padding: 10px 18px; }
+      .btn-navy { background: var(--navy-700); color: #fff; }
+      .btn-navy:hover, .btn-navy:focus-visible { background: var(--navy-900); }
+      @media (prefers-color-scheme: dark) {
+        .btn-navy { background: var(--cyan); color: #06283D; }
+        .btn-navy:hover, .btn-navy:focus-visible { background: #33D2EC; }
+      }
+      .card-featured { border: 2px solid var(--cyan); }
+      .badge {
+        position: absolute; top: -13px; right: 18px;
+        background: var(--cyan); color: #06283D;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 500;
+        letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px;
+      }
+      .note {
+        margin-top: 26px; color: var(--ink-soft); font-size: 15px;
+        display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+      }
+      .note a { font-weight: 600; }
+
+      /* ---------- Services ---------- */
+      .svc-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+      @media (min-width: 720px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+      .svc {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px 24px;
+      }
+      .svc h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+      .svc h3 svg { flex: none; }
+      .svc p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+      .terms { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 30px; }
+      .chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 999px; padding: 7px 14px;
+      }
+
+      /* ---------- Contact ---------- */
+      .contact-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+      @media (min-width: 720px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+      .contact-card {
+        background: var(--navy-900); color: var(--on-navy);
+        border-radius: var(--radius); padding: 28px 26px;
+      }
+      .contact-card h3 { margin: 0 0 6px; font-size: 18px; }
+      .contact-card p { margin: 0 0 18px; color: var(--on-navy-soft); font-size: 15px; }
+      .contact-card .mail {
+        font-family: "IBM Plex Mono", monospace; font-size: 16px; color: var(--cyan);
+        text-decoration: none; display: inline-flex; align-items: center;
+        min-height: 44px; word-break: break-all;
+      }
+      .contact-card .mail:hover, .contact-card .mail:focus-visible { text-decoration: underline; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        background: var(--navy-900); color: var(--on-navy-soft);
+        padding: 34px 0; text-align: center; font-size: 14px;
+        border-top: 1px solid rgba(0, 194, 224, 0.35);
+      }
+      footer .legal { font-family: "IBM Plex Mono", monospace; letter-spacing: 0.03em; color: var(--on-navy); }
+      footer p { margin: 6px 0 0; }
+    </style>
+  </head>
+  <body>
+
+    <!-- Logo symbol, defined once and reused -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <g id="wheelmark">
+          <!-- rim -->
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#00C2E0" stroke-width="5"/>
+          <!-- spokes -->
+          <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round">
+            <line x1="60" y1="60" x2="100" y2="60"/>
+            <line x1="60" y1="60" x2="88.3" y2="88.3"/>
+            <line x1="60" y1="60" x2="60" y2="100"/>
+            <line x1="60" y1="60" x2="31.7" y2="88.3"/>
+            <line x1="60" y1="60" x2="20" y2="60"/>
+            <line x1="60" y1="60" x2="31.7" y2="31.7"/>
+            <line x1="60" y1="60" x2="60" y2="20"/>
+            <line x1="60" y1="60" x2="88.3" y2="31.7"/>
+          </g>
+          <!-- circuit traces off two nodes -->
+          <g stroke="#00C2E0" stroke-width="3" fill="none">
+            <polyline points="88.3,31.7 99,21 108,21"/>
+            <polyline points="31.7,88.3 21,99 21,108"/>
+          </g>
+          <!-- nodes where spokes meet the rim -->
+          <g fill="#00C2E0" stroke="#0F2040" stroke-width="2">
+            <circle cx="100" cy="60" r="5.5"/>
+            <circle cx="88.3" cy="88.3" r="5.5"/>
+            <circle cx="60" cy="100" r="5.5"/>
+            <circle cx="31.7" cy="88.3" r="5.5"/>
+            <circle cx="20" cy="60" r="5.5"/>
+            <circle cx="31.7" cy="31.7" r="5.5"/>
+            <circle cx="60" cy="20" r="5.5"/>
+            <circle cx="88.3" cy="31.7" r="5.5"/>
+          </g>
+          <circle cx="108" cy="21" r="3.5" fill="#00C2E0"/>
+          <circle cx="21" cy="108" r="3.5" fill="#00C2E0"/>
+          <!-- hub -->
+          <circle cx="60" cy="60" r="10" fill="#00C2E0" stroke="#0F2040" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="3.5" fill="#0F2040"/>
+        </g>
+      </defs>
+    </svg>
+
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="Wheel Tech Group — back to top">
+          <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><use href="#wheelmark"/></svg>
+          <span class="wordmark">WHEEL <span class="tech">TECH</span> GROUP</span>
+        </a>
+        <nav class="nav" aria-label="Page sections">
+          <a href="#about">About</a>
+          <a href="#packs">Resume Packs</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="wrap">
+          <svg class="logo-mark" width="132" height="132" viewBox="0 0 120 120" role="img" aria-label="Wheel Tech Group logo: a wheel whose spokes end in circuit-board nodes"><use href="#wheelmark"/></svg>
+          <p class="wordmark-big">WHEEL <span class="tech">TECH</span> GROUP</p>
+          <h1>ATS-Safe Resume Templates for Tech Careers</h1>
+          <p class="lede">Digital resume packs built for IT professionals — plus remote IT project help for home labs and small setups, from the same hands-on systems background.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#packs">Shop the Resume Packs</a>
+            <a class="btn btn-ghost" href="mailto:sales@wheeltechgroup.us?subject=Project%20inquiry%20—%20Wheel%20Tech%20Group">Ask About a Project</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section class="section about" id="about">
+        <div class="wrap">
+          <h2>About Wheel Tech Group</h2>
+          <p>Wheel Tech Group is run by a <strong>Systems Development Engineer</strong> with experience working in Big Tech. That means your resume template was built by someone who knows how large tech organizations screen and evaluate candidates — and your network question gets answered by someone who actually runs the gear.</p>
+          <p>The focus is twofold: <strong>practical, ATS-safe career tools</strong> that help tech professionals get past the screening software and in front of a human, and <strong>hands-on systems and homelab expertise</strong> applied to select remote projects. No fluff, no generic templates — everything here comes out of real infrastructure work.</p>
+        </div>
+      </section>
+
+      <!-- ================= PRODUCTS ================= -->
+      <section class="section section-alt" id="packs">
+        <div class="wrap">
+          <h2>Resume Packs</h2>
+          <p class="intro">Every pack is built ATS-safe: a clean single-column layout with standard headings and none of the tables, text boxes, or graphics that break resume parsers. Each one includes a resume template in Word and Google Docs, a matching cover letter, a references page, and a bullet bank loaded with role-specific keywords and ready-to-adapt achievement bullets.</p>
+
+          <div class="grid">
+            <article class="card">
+              <h3>IT Help Desk Resume Pack</h3>
+              <p class="who">For help desk, desktop support, and IT support roles.</p>
+              <p class="price">$14 <span class="per">one-time · instant download</span></p>
+              <ul>
+                <li>Resume template — Word + Google Docs</li>
+                <li>Matching cover letter</li>
+                <li>References page</li>
+                <li>Bullet bank with help desk keywords</li>
+              </ul>
+              <a class="btn btn-navy" href="https://www.etsy.com/listing/4629063400/it-help-desk-resume-template-ats-it" target="_blank" rel="noopener">View on Etsy</a>
+            </article>
+
+            <article class="card">
+              <h3>Systems Engineer / DevOps Resume Pack</h3>
+              <p class="who">For systems engineers, sysadmins moving up, and DevOps roles.</p>
+              <p class="price">$16 <span class="per">one-time · instant download</span></p>
+              <ul>
+                <li>Resume template — Word + Google Docs</li>
+                <li>Matching cover letter</li>
+                <li>References page</li>
+                <li>Bullet bank with systems &amp; DevOps keywords</li>
+              </ul>
+              <a class="btn btn-navy" href="https://www.etsy.com/listing/4629059947/systems-engineer-resume-template-ats" target="_blank" rel="noopener">View on Etsy</a>
+            </article>
+
+            <article class="card">
+              <h3>Cloud Engineer / SRE Resume Pack</h3>
+              <p class="who">For cloud engineers, SREs, and platform roles.</p>
+              <p class="price">$16 <span class="per">one-time · instant download</span></p>
+              <ul>
+                <li>Resume template — Word + Google Docs</li>
+                <li>Matching cover letter</li>
+                <li>References page</li>
+                <li>Bullet bank with cloud &amp; SRE keywords</li>
+              </ul>
+              <a class="btn btn-navy" href="https://www.etsy.com/listing/4629062313/cloud-engineer-resume-template-ats-sre" target="_blank" rel="noopener">View on Etsy</a>
+            </article>
+
+            <article class="card card-featured">
+              <span class="badge">BEST VALUE</span>
+              <h3>The Complete Tech Resume Bundle</h3>
+              <p class="who">All three packs, plus the Job Hunt Kit for tracking applications and prepping for interviews.</p>
+              <p class="price">$34 <span class="per">one-time · instant download</span></p>
+              <ul>
+                <li>Help Desk + Systems/DevOps + Cloud/SRE packs</li>
+                <li>Every template, cover letter &amp; bullet bank</li>
+                <li>Bonus: Job Hunt Kit</li>
+                <li>Saves $12 vs. buying the packs separately</li>
+              </ul>
+              <a class="btn btn-navy" href="https://www.etsy.com/listing/4629075946/tech-resume-bundle-ats-systems-devops" target="_blank" rel="noopener">View on Etsy</a>
+            </article>
+          </div>
+
+          <p class="note"><span>Product questions or download help:</span> <a href="mailto:support@wheeltechgroup.us?subject=Resume%20pack%20support%20—%20Wheel%20Tech%20Group">support@wheeltechgroup.us</a></p>
+        </div>
+      </section>
+
+      <!-- ================= SERVICES ================= -->
+      <section class="section" id="services">
+        <div class="wrap">
+          <h2>Remote IT Project Help</h2>
+          <p class="intro">Wheel Tech Group also takes on a small number of remote projects for home labs and small setups. Availability is project-based, and every inquiry is reviewed before acceptance — if a project isn't a fit, you'll hear that up front.</p>
+
+          <div class="svc-grid">
+            <div class="svc">
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C2E0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.3" fill="#00C2E0" stroke="none"/></svg>
+                UniFi Network Checkups
+              </h3>
+              <p>Checkups and troubleshooting for UniFi networks — Wi-Fi coverage, VLAN and DNS setup, gateway and switching issues.</p>
+            </div>
+            <div class="svc">
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C2E0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7.5" cy="7.5" r="1" fill="#00C2E0" stroke="none"/><circle cx="7.5" cy="16.5" r="1" fill="#00C2E0" stroke="none"/></svg>
+                Synology NAS Reviews
+              </h3>
+              <p>Setup, backup strategy, and hardening reviews for Synology NAS — storage layout, snapshots, and safe remote access.</p>
+            </div>
+            <div class="svc">
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C2E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.5v7a2 2 0 0 1-1 1.73l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 15.5v-7a2 2 0 0 1 1-1.73l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8.5Z"/><path d="M3.3 8.3 12 13l8.7-4.7"/><path d="M12 22V13"/></svg>
+                Docker &amp; Self-Hosted Stacks
+              </h3>
+              <p>Setup help for Docker-based self-hosted stacks — Plex, Immich, Nextcloud, media automation, and the services around them.</p>
+            </div>
+            <div class="svc">
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C2E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 21h7"/><path d="M12 17v4"/></svg>
+                Remote Support Setup &amp; Homelab Consulting
+              </h3>
+              <p>Remote support tooling setup (for example, RustDesk) with written procedures, plus consulting on homelab project planning.</p>
+            </div>
+          </div>
+
+          <div class="terms">
+            <span class="chip">Remote only</span>
+            <span class="chip">Project-based</span>
+            <span class="chip">No retainers</span>
+            <span class="chip">Quoted per project</span>
+          </div>
+
+          <a class="btn btn-primary" href="mailto:sales@wheeltechgroup.us?subject=Project%20inquiry%20—%20Wheel%20Tech%20Group">Start a Project Inquiry — sales@wheeltechgroup.us</a>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section class="section section-alt" id="contact">
+        <div class="wrap">
+          <h2>Contact</h2>
+          <p class="intro">Two inboxes, two jobs — pick the one that matches and you'll land in the right place.</p>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <h3>Project Inquiries</h3>
+              <p>New remote projects, scope questions, and quotes.</p>
+              <a class="mail" href="mailto:sales@wheeltechgroup.us?subject=Project%20inquiry%20—%20Wheel%20Tech%20Group">sales@wheeltechgroup.us</a>
+            </div>
+            <div class="contact-card">
+              <h3>Product Support</h3>
+              <p>Resume pack questions, download help, and order issues.</p>
+              <a class="mail" href="mailto:support@wheeltechgroup.us?subject=Resume%20pack%20support%20—%20Wheel%20Tech%20Group">support@wheeltechgroup.us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span class="legal">WHEEL TECHNOLOGY GROUP L.L.C. · wheeltechgroup.us</span>
+        <p>ATS-safe resume templates for tech careers · Remote IT project help</p>
+      </div>
+    </footer>
+  </body>
+</html>
