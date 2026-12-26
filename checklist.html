@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Free checklist from Wheel Tech Group: replace Google Photos, cloud storage, and password-manager subscriptions with self-hosted Immich, Nextcloud, Jellyfin, and Vaultwarden — safely, with backups and no port forwarding." />
+    <link rel="icon" href="data:," />
+    <title>Replace Your Subscriptions: The Self-Hosted Exit Checklist — Wheel Tech Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{--navy-900:#0F2040;--navy-700:#1F3864;--cyan:#00C2E0;--cyan-dark:#0090A8;--violet:#5B3EDB;--bg:#F4F7FB;--surface:#FFFFFF;--ink:#14263F;--ink-soft:#43536B;--line:#D7E0EC;--radius:14px}
+      @media (prefers-color-scheme:dark){:root{--bg:#0A1730;--surface:#12264A;--ink:#EDF3FB;--ink-soft:#A9BCD8;--line:#27436E}}
+      *{box-sizing:border-box}
+      body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+      h1,h2{font-family:"Sora","IBM Plex Sans",system-ui,sans-serif}
+      a{color:var(--cyan-dark)} @media (prefers-color-scheme:dark){a{color:var(--cyan)}}
+      .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+      .topbar{background:var(--navy-900);padding:16px 0}
+      .topbar a{color:#fff;text-decoration:none;font-family:"Sora",sans-serif;font-weight:800;letter-spacing:.06em}
+      .topbar .tech{color:var(--cyan)}
+      .hero{padding:48px 0 8px;text-align:center}
+      .kicker{color:var(--violet);font-weight:700;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+      @media (prefers-color-scheme:dark){.kicker{color:var(--cyan)}}
+      h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:10px 0}
+      .lede{color:var(--ink-soft);max-width:640px;margin:0 auto}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:22px 0}
+      .card h2{margin:0 0 12px;font-size:22px}
+      label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer}
+      input[type=checkbox]{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--violet)}
+      table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px}
+      th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+      th{background:var(--violet);color:#fff}
+      .progress{position:sticky;bottom:14px;background:var(--navy-900);color:#fff;border-radius:999px;padding:10px 18px;text-align:center;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+      .resources li{margin:6px 0}
+      footer{padding:34px 0 54px;text-align:center;color:var(--ink-soft);font-size:14px}
+      @media print{.progress,.topbar{display:none}body{background:#fff}.card{break-inside:avoid}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar"><div class="wrap"><a href="/">WHEEL <span class="tech">TECH</span> GROUP</a></div></header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="kicker">Free checklist</p>
+        <h1>Replace Your Subscriptions: The Self-Hosted Exit Checklist</h1>
+        <p class="lede">Your photos, files, media, and passwords can live on hardware you own. The software below is open source and free, and our Docker Compose templates are free on GitHub. This checklist is the order of operations: what to replace first, what to check before you cancel anything, and the safety rules that keep a homelab from becoming a second job.</p>
+      </section>
+
+      <section class="card"><h2>Step 1 — Inventory what you actually pay for</h2>
+        <label><input type="checkbox"> List every subscription: photos, cloud storage, password manager, media, notes, VPN</label>
+        <label><input type="checkbox"> Write the yearly cost next to each one (monthly × 12 — it adds up fast)</label>
+        <label><input type="checkbox"> Mark who else depends on it (partner, family sharing, work)</label>
+        <label><input type="checkbox"> Mark your renewal dates — migrate before the next charge, not after</label>
+      </section>
+
+      <section class="card"><h2>Step 2 — Pick ONE replacement to start</h2>
+        <table><thead><tr><th>You pay for</th><th>Self-hosted replacement</th><th>Difficulty</th></tr></thead>
+        <tbody>
+          <tr><td>Google Photos / iCloud Photos</td><td>Immich</td><td>Medium</td></tr>
+          <tr><td>Dropbox / Google Drive / iCloud Drive</td><td>Nextcloud</td><td>Medium</td></tr>
+          <tr><td>Streaming library you own</td><td>Plex or Jellyfin</td><td>Easy</td></tr>
+          <tr><td>Password manager</td><td>Vaultwarden</td><td>Medium — read Step 4 twice</td></tr>
+          <tr><td>Notes</td><td>Nextcloud Notes / Joplin</td><td>Easy</td></tr>
+        </tbody></table>
+        <label><input type="checkbox"> Start with the one that saves the most or annoys you the most — not all five at once</label>
+        <label><input type="checkbox"> Confirm your hardware can run it: a NAS, mini PC, or spare computer with Docker is enough for most of these</label>
+        <label><input type="checkbox"> Check your storage: photos are usually the big one. Measure before you migrate</label>
+      </section>
+
+      <section class="card"><h2>Step 3 — Set up safely, in this order</h2>
+        <label><input type="checkbox"> Docker + Portainer installed; you understand image vs. container vs. volume</label>
+        <label><input type="checkbox"> Secrets live in a .env file that is never committed, shared, or screenshotted</label>
+        <label><input type="checkbox"> File permissions checked (PUID/PGID) — most “it won't start” problems live here</label>
+        <label><input type="checkbox"> Admin account has a unique password + MFA turned on</label>
+        <label><input type="checkbox"> Remote access through a VPN/mesh (Tailscale, UniFi Teleport) — no port forwarding to your NAS admin page</label>
+        <label><input type="checkbox"> Updates are deliberate: read release notes, update one service at a time, know how to roll back</label>
+      </section>
+
+      <section class="card"><h2>Step 4 — Backup before you cancel anything</h2>
+        <label><input type="checkbox"> 3-2-1 rule: 3 copies, 2 different media, 1 offsite</label>
+        <label><input type="checkbox"> RAID is not a backup. A second drive in the same box does not count as offsite</label>
+        <label><input type="checkbox"> You have restored a test file from backup — an untested backup is a hope, not a backup</label>
+        <label><input type="checkbox"> Password vault exported and stored somewhere safe outside the vault itself</label>
+      </section>
+
+      <section class="card"><h2>Step 5 — Migrate, then run in parallel</h2>
+        <label><input type="checkbox"> Import a small test batch first; check duplicates, dates, and sharing</label>
+        <label><input type="checkbox"> Import the rest; spot-check the oldest and newest items</label>
+        <label><input type="checkbox"> Run old and new side by side for at least 30 days</label>
+        <label><input type="checkbox"> Everyone who shares the service has logged in and found their stuff</label>
+      </section>
+
+      <section class="card"><h2>Step 6 — Cancel only when all of these are true</h2>
+        <label><input type="checkbox"> New service has run 30+ days without data loss or lockouts</label>
+        <label><input type="checkbox"> Restore test passed after the migration, not just before</label>
+        <label><input type="checkbox"> You know your yearly savings number from Step 1</label>
+        <label><input type="checkbox"> Export/delete from the old service is done deliberately, not by accident</label>
+      </section>
+
+      <section class="card"><h2>Red flags — stop and fix first</h2>
+        <label><input type="checkbox"> Your NAS admin page is reachable from the internet</label>
+        <label><input type="checkbox"> Your only backup is in the same device as the original</label>
+        <label><input type="checkbox"> You are about to cancel the password manager before the vault export is tested</label>
+        <label><input type="checkbox"> Family members still depend on the old service and have not tried the new one</label>
+      </section>
+
+      <section class="card"><h2>Free resources</h2>
+        <ul class="resources">
+          <li>Docker Compose templates (19 stacks): <a href="https://github.com/wheeltechgroup/docker-homelab-stacks">github.com/wheeltechgroup/docker-homelab-stacks</a></li>
+          <li>Homelab Documentation Kit and resume packs: <a href="https://www.etsy.com/shop/WheelTechGroup">etsy.com/shop/WheelTechGroup</a></li>
+          <li>Project consulting &amp; remote IT support inquiries: <a href="mailto:sales@wheeltechgroup.us">sales@wheeltechgroup.us</a></li>
+        </ul>
+        <p><em>Software names belong to their owners. This checklist is general guidance, not a guarantee; test on your own hardware and keep backups. Checklist text by Wheel Technology Group LLC.</em></p>
+      </section>
+      <p class="progress" id="progress" aria-live="polite"></p>
+    </main>
+    <footer><div class="wrap">WHEEL TECHNOLOGY GROUP L.L.C. · <a href="/">wheeltechgroup.us</a></div></footer>
+    <script>
+      const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+      const out=document.getElementById('progress');
+      function update(){const done=boxes.filter(b=>b.checked).length;out.textContent=done+' of '+boxes.length+' done'+(done===boxes.length?' — ready to cancel with confidence.':'');}
+      boxes.forEach(b=>b.addEventListener('change',update));update();
+    </script>
+  </body>
+</html>
