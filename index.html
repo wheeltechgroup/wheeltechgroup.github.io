@@ -233,6 +233,13 @@
       }
       footer .legal { font-family: "IBM Plex Mono", monospace; letter-spacing: 0.03em; color: var(--on-navy); }
       footer p { margin: 6px 0 0; }
+
+      /* ---------- Product tabs ---------- */
+      .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+      .tab{font-family:"Sora",sans-serif;font-weight:700;font-size:15px;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--navy-700);background:var(--surface);color:var(--ink);cursor:pointer}
+      .tab[aria-selected="true"]{background:var(--navy-700);color:#fff}
+      @media (prefers-color-scheme:dark){.tab{border-color:var(--cyan)}.tab[aria-selected="true"]{background:var(--cyan);color:#06283D}}
+      .card[hidden]{display:none}
     </style>
   </head>
   <body>
@@ -287,8 +294,7 @@
         </a>
         <nav class="nav" aria-label="Page sections">
           <a href="#services">Services</a>
-          <a href="#packs">Resume Packs</a>
-          <a href="#kits">Kits</a>
+          <a href="#products">Products</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -305,7 +311,7 @@
           <p class="lede">Ongoing support and project-based consulting for small businesses, home offices, and home labs — backed by more than 10 years across systems engineering, cloud, identity, and IT support. Wheel Tech Group also offers ATS-safe resume packs built for IT professionals.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#services">Explore Services</a>
-            <a class="btn btn-ghost" href="#packs">View Resume Packs</a>
+            <a class="btn btn-ghost" href="#products">Free Homelab Checklist</a>
           </div>
         </div>
       </section>
@@ -403,14 +409,56 @@
         </div>
       </section>
 
-      <!-- ================= RESUME PACKS ================= -->
-      <section class="section section-alt" id="packs">
+      <!-- ================= PRODUCTS ================= -->
+      <section class="section section-alt" id="products">
         <div class="wrap">
-          <h2>Resume Packs for Tech Careers</h2>
-          <p class="intro">Every resume pack is built ATS-safe: a clean single-column layout with standard headings and none of the tables, text boxes, or graphics that break resume parsers. Each one includes a resume template in Word and Google Docs, a matching cover letter, a references page, and a bullet bank loaded with role-specific keywords and ready-to-adapt achievement bullets.</p>
-
-          <div class="grid">
-            <article class="card">
+          <h2>Products &amp; Free Resources</h2>
+          <p class="intro">Start with the free homelab checklist, document your setup with a kit, or grab an ATS-safe resume pack. Use the tabs to filter.</p>
+          <div class="tabs" role="tablist" aria-label="Product categories">
+            <button class="tab" role="tab" data-filter="homelab" aria-selected="true">Homelab &amp; Self-Hosting</button>
+            <button class="tab" role="tab" data-filter="resume" aria-selected="false">Resume Packs</button>
+            <button class="tab" role="tab" data-filter="business" aria-selected="false">Small Business</button>
+            <button class="tab" role="tab" data-filter="all" aria-selected="false">All</button>
+          </div>
+          <div class="grid" id="product-grid">
+<article data-category="homelab" class="card card-featured">
+              <span class="badge">FREE</span>
+              <h3>Replace Your Subscriptions: Self-Hosted Exit Checklist</h3>
+              <p class="who">For anyone thinking about leaving Google Photos, iCloud, Dropbox, or a password-manager subscription for self-hosted Immich, Nextcloud, Jellyfin, or Vaultwarden.</p>
+              <p class="price">Free <span class="per">no signup · print-friendly</span></p>
+              <ul>
+                <li>What to replace first — and what to leave alone</li>
+                <li>Safe setup order: Docker, secrets, MFA, no port forwarding</li>
+                <li>Backup and restore-test rules before you cancel anything</li>
+                <li>30-day parallel-run and cancel criteria</li>
+              </ul>
+              <a class="btn btn-navy" href="/checklist.html">Open the Free Checklist</a>
+            </article>
+<article data-category="homelab" class="card">
+              <h3>Homelab Documentation &amp; Planning Kit</h3>
+              <p class="who">For homelab and self-hosting enthusiasts documenting their own setup.</p>
+              <p class="price">$19 <span class="per">one-time · instant download</span></p>
+              <ul>
+                <li>Master homelab documentation template</li>
+                <li>Network plan worksheet (IP, VLAN, DNS, port forwards)</li>
+                <li>Service inventory spreadsheet</li>
+                <li>Backup runbook &amp; change log planner</li>
+              </ul>
+              <a class="btn btn-navy" href="https://www.etsy.com/listing/4630690772/homelab-documentation-kit-network-plan" target="_blank" rel="noopener">View on Etsy</a>
+            </article>
+<article data-category="business" class="card">
+              <h3>Small Business IT Starter Kit</h3>
+              <p class="who">For owners, office managers, and solo IT consultants setting up a business of about 5–50 people.</p>
+              <p class="price">$29 <span class="per">one-time · instant download</span></p>
+              <ul>
+                <li>IT setup checklist — 7 phases, ~55 items</li>
+                <li>Employee onboarding &amp; offboarding checklists</li>
+                <li>IT inventory spreadsheet (assets, licenses, renewals)</li>
+                <li>Security policy templates &amp; backup plan</li>
+              </ul>
+              <a class="btn btn-navy" href="https://www.etsy.com/listing/4630687862/small-business-it-starter-kit-it-setup" target="_blank" rel="noopener">View on Etsy</a>
+            </article>
+<article data-category="resume" class="card">
               <h3>IT Help Desk Resume Pack</h3>
               <p class="who">For help desk, desktop support, and IT support roles.</p>
               <p class="price">$14 <span class="per">one-time · instant download</span></p>
@@ -422,8 +470,7 @@
               </ul>
               <a class="btn btn-navy" href="https://www.etsy.com/listing/4629063400/it-help-desk-resume-template-ats-it" target="_blank" rel="noopener">View on Etsy</a>
             </article>
-
-            <article class="card">
+<article data-category="resume" class="card">
               <h3>Systems Engineer / DevOps Resume Pack</h3>
               <p class="who">For systems engineers, sysadmins moving up, and DevOps roles.</p>
               <p class="price">$16 <span class="per">one-time · instant download</span></p>
@@ -435,8 +482,7 @@
               </ul>
               <a class="btn btn-navy" href="https://www.etsy.com/listing/4629059947/systems-engineer-resume-template-ats" target="_blank" rel="noopener">View on Etsy</a>
             </article>
-
-            <article class="card">
+<article data-category="resume" class="card">
               <h3>Cloud Engineer / SRE Resume Pack</h3>
               <p class="who">For cloud engineers, SREs, and platform roles.</p>
               <p class="price">$16 <span class="per">one-time · instant download</span></p>
@@ -448,8 +494,7 @@
               </ul>
               <a class="btn btn-navy" href="https://www.etsy.com/listing/4629062313/cloud-engineer-resume-template-ats-sre" target="_blank" rel="noopener">View on Etsy</a>
             </article>
-
-            <article class="card">
+<article data-category="resume" class="card">
               <h3>Cybersecurity / SOC Analyst Resume Pack</h3>
               <p class="who">For SOC analysts, cybersecurity analysts, and security operations roles.</p>
               <p class="price">$16 <span class="per">one-time · instant download</span></p>
@@ -461,8 +506,7 @@
               </ul>
               <a class="btn btn-navy" href="https://www.etsy.com/listing/4630653767/cybersecurity-resume-template-ats-soc" target="_blank" rel="noopener">View on Etsy</a>
             </article>
-
-            <article class="card">
+<article data-category="resume" class="card">
               <h3>Network Engineer Resume Pack</h3>
               <p class="who">For network engineers, network admins, and NOC roles.</p>
               <p class="price">$16 <span class="per">one-time · instant download</span></p>
@@ -474,8 +518,7 @@
               </ul>
               <a class="btn btn-navy" href="https://www.etsy.com/listing/4630656929/network-engineer-resume-template-ats" target="_blank" rel="noopener">View on Etsy</a>
             </article>
-
-            <article class="card">
+<article data-category="resume" class="card">
               <h3>Self-Review &amp; Promotion Pack</h3>
               <p class="who">For engineers writing a self-review or building a promotion case.</p>
               <p class="price">$14 <span class="per">one-time · instant download</span></p>
@@ -487,8 +530,7 @@
               </ul>
               <a class="btn btn-navy" href="https://www.etsy.com/listing/4630671186/self-review-template-for-engineers" target="_blank" rel="noopener">View on Etsy</a>
             </article>
-
-            <article class="card card-featured">
+<article data-category="resume" class="card card-featured">
               <span class="badge">BEST VALUE</span>
               <h3>The Complete Tech Resume Bundle</h3>
               <p class="who">The three original resume packs — Help Desk, Systems/DevOps, and Cloud/SRE — plus the Job Hunt Kit for tracking applications and prepping for interviews.</p>
@@ -502,59 +544,7 @@
               <a class="btn btn-navy" href="https://www.etsy.com/listing/4629075946/tech-resume-bundle-ats-systems-devops" target="_blank" rel="noopener">View on Etsy</a>
             </article>
           </div>
-
-          <p class="note"><span>Product questions or download help:</span> <a href="mailto:support@wheeltechgroup.us?subject=Resume%20pack%20support%20—%20Wheel%20Tech%20Group">support@wheeltechgroup.us</a></p>
-        </div>
-      </section>
-
-
-      <!-- ================= KITS ================= -->
-      <section class="section" id="kits">
-        <div class="wrap">
-          <h2>Setup &amp; Documentation Kits</h2>
-          <p class="intro">Not job hunting? These kits are the paperwork side of the services above — the same checklists, inventories, and runbooks, packaged to use yourself.</p>
-
-          <div class="grid">
-            <article class="card card-featured">
-              <span class="badge">FREE</span>
-              <h3>Replace Your Subscriptions: Self-Hosted Exit Checklist</h3>
-              <p class="who">For anyone thinking about leaving Google Photos, iCloud, Dropbox, or a password-manager subscription for self-hosted Immich, Nextcloud, Jellyfin, or Vaultwarden.</p>
-              <p class="price">Free <span class="per">no signup · print-friendly</span></p>
-              <ul>
-                <li>What to replace first — and what to leave alone</li>
-                <li>Safe setup order: Docker, secrets, MFA, no port forwarding</li>
-                <li>Backup and restore-test rules before you cancel anything</li>
-                <li>30-day parallel-run and cancel criteria</li>
-              </ul>
-              <a class="btn btn-navy" href="/checklist.html">Open the Free Checklist</a>
-            </article>
-
-            <article class="card">
-              <h3>Small Business IT Starter Kit</h3>
-              <p class="who">For owners, office managers, and solo IT consultants setting up a business of about 5–50 people.</p>
-              <p class="price">$29 <span class="per">one-time · instant download</span></p>
-              <ul>
-                <li>IT setup checklist — 7 phases, ~55 items</li>
-                <li>Employee onboarding &amp; offboarding checklists</li>
-                <li>IT inventory spreadsheet (assets, licenses, renewals)</li>
-                <li>Security policy templates &amp; backup plan</li>
-              </ul>
-              <a class="btn btn-navy" href="https://www.etsy.com/listing/4630687862/small-business-it-starter-kit-it-setup" target="_blank" rel="noopener">View on Etsy</a>
-            </article>
-
-            <article class="card">
-              <h3>Homelab Documentation &amp; Planning Kit</h3>
-              <p class="who">For homelab and self-hosting enthusiasts documenting their own setup.</p>
-              <p class="price">$19 <span class="per">one-time · instant download</span></p>
-              <ul>
-                <li>Master homelab documentation template</li>
-                <li>Network plan worksheet (IP, VLAN, DNS, port forwards)</li>
-                <li>Service inventory spreadsheet</li>
-                <li>Backup runbook &amp; change log planner</li>
-              </ul>
-              <a class="btn btn-navy" href="https://www.etsy.com/listing/4630690772/homelab-documentation-kit-network-plan" target="_blank" rel="noopener">View on Etsy</a>
-            </article>
-          </div>
+          <p class="note"><span>Product questions or download help:</span> <a href="mailto:support@wheeltechgroup.us">support@wheeltechgroup.us</a></p>
         </div>
       </section>
 
@@ -594,5 +584,18 @@
         <p>Project Consultant &amp; Remote IT Support · ATS-safe resume packs for tech careers</p>
       </div>
     </footer>
+
+    <script>
+      const tabs=[...document.querySelectorAll('.tab')];
+      const cards=[...document.querySelectorAll('#product-grid .card')];
+      function setFilter(f){
+        tabs.forEach(t=>t.setAttribute('aria-selected', String(t.dataset.filter===f)));
+        cards.forEach(c=>{ c.hidden = !(f==='all' || c.dataset.category===f); });
+        history.replaceState(null,'','#products-'+f);
+      }
+      tabs.forEach(t=>t.addEventListener('click',()=>setFilter(t.dataset.filter)));
+      const start=(location.hash.match(/products-(homelab|resume|business|all)/)||[])[1];
+      setFilter(start||'homelab');
+    </script>
   </body>
 </html>
